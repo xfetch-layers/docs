@@ -177,34 +177,40 @@ Do not grant `["*"]` unless necessary.
 
 ## `xfetch layer search` fails or finds nothing
 
-- The default layer catalog currently reuses the commands catalog and filters
-  `kind: "layer"`.
-- If no layer entries exist there, search returns nothing.
-- If you use a category repository, set:
+- The default source is the central `xfetch-layers/catalog` routing catalog.
+- `dev` is the first route; each route points to a category `index.json`.
+- If a category index is missing or unavailable, that route is skipped with a
+  warning.
+- If no route has the layer, search returns nothing.
+- Use a local routing catalog for testing:
 
 ```bash
-XFETCH_LAYER_INDEX=https://raw.githubusercontent.com/xfetch-layers/<category>/main/index.json
+XFETCH_LAYER_INDEX=./index.json xfetch layer search git
 ```
 
-- Check that the catalog is a valid JSON document with `schema_version: 1`.
+- Check that the central catalog is valid JSON with `schema_version: 1`.
+- Check that every route has `repo` and `index`.
 - Check network and `--offline`.
 
 ## `xfetch layer install <name>` installs from the wrong repo
 
-Current behavior:
+The core resolves the layer through the ordered routes and uses the matching
+entry `repo`. `dev` is first.
 
-- single install uses the default layer repository or `--repo`;
-- it does not use the catalog entry `repo` field;
-- `--all` and `update` do use the entry `repo`.
+Checks:
 
-Workaround:
+- Is the layer name duplicated across category indexes? Duplicates are a
+  catalog error.
+- Is `dev` still the first route?
+- Is the route order what you expect?
+- Does the category index entry have the correct `name`/`install`?
+- Does the entry or route point to the intended repository?
+
+Override for one install:
 
 ```bash
 xfetch layer install <name> --repo https://github.com/xfetch-layers/<category>.git
 ```
-
-Long-term fix: umbrella catalog plus core support for the catalog entry `repo`
-in single installs.
 
 ## `xfetch schema <name>` does not know my layer
 

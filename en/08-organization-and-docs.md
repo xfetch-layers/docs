@@ -43,7 +43,7 @@ Why:
 | Core dispatch, hooks, install behavior | core maintainers | `xfetch-cli/xfetch` |
 | User and author layer documentation | layer maintainers | `xfetch-layers/docs` |
 | Category layer code and catalogs | category maintainers | `xfetch-layers/dev`, `xfetch-layers/cybersec`, ... |
-| Aggregated catalog | catalog maintainers | `xfetch-layers/catalog` |
+| Routing catalog | catalog maintainers | `xfetch-layers/catalog` |
 | Org profile and community files | org maintainers | `xfetch-layers/.github` |
 | Short entry point | core maintainers | `xfetch-cli/xfetch/docs/LAYERS.md` |
 
@@ -116,13 +116,14 @@ docs/
 
 Purpose:
 
-- aggregate category catalogs into one `index.json`;
-- validate names and schema;
+- hold the ordered category routes, with `dev` first;
+- point each route to a category `index.json`;
+- validate route order, names and schema;
 - reject duplicates and built-in collisions;
-- provide the URL used by the core.
+- provide the discovery URL used by the core.
 
-This repository is necessary unless the core gains multi-catalog support or
-the project chooses a single monorepo.
+The core reads each category index in route order. The routing catalog does not
+duplicate layer entries.
 
 ### `xfetch-layers/.github`
 
@@ -172,7 +173,7 @@ It would also create ambiguity with `xfetch-cli/api` and
 A repository per layer:
 
 - multiplies CI and release overhead;
-- makes catalog aggregation harder;
+- makes routing maintenance harder;
 - fragments contribution and security policy;
 - makes shared code and tests harder.
 
@@ -205,7 +206,7 @@ Per-repo READMEs are required, but insufficient:
 2. Core behavior changes land in `xfetch-cli/xfetch`.
 3. The layer docs update in `xfetch-layers/docs`.
 4. Category READMEs link to the updated docs.
-5. The umbrella catalog and category catalogs update.
+5. The routing catalog and category catalogs update.
 
 Documentation is part of the contract. A layer release that changes user-facing
 behavior without docs is incomplete.
@@ -218,10 +219,9 @@ behavior without docs is incomplete.
 4. Create `xfetch-layers/catalog`.
 5. Create the first category repository, for example `xfetch-layers/dev`.
 6. Add the catalog generator and CI.
-7. Adjust the core:
-   - default layer catalog to the umbrella catalog;
-   - single-install repository resolution from catalog entries;
-   - optional: generic schema delegation and dynamic help/completions.
+7. The core already defaults to the routing catalog and resolves single
+   installs from routed entries. Optional remaining work: generic schema
+   delegation and dynamic help/completions.
 8. Move `xfetch/docs/LAYERS.md` to a short pointer.
 
 ## Decision summary

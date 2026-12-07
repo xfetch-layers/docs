@@ -44,7 +44,7 @@ Motivos:
 | Dispatch del core, hooks, instalación | maintainers core | `xfetch-cli/xfetch` |
 | Documentación de usuario y autor de capas | maintainers de capas | `xfetch-layers/docs` |
 | Código y catálogos de categoría | maintainers de categoría | `xfetch-layers/dev`, `xfetch-layers/cybersec`, ... |
-| Catálogo agregado | maintainers del catálogo | `xfetch-layers/catalog` |
+| Catálogo de enrutamiento | maintainers del catálogo | `xfetch-layers/catalog` |
 | Perfil de org y ficheros de comunidad | maintainers de org | `xfetch-layers/.github` |
 | Punto de entrada corto | maintainers core | `xfetch-cli/xfetch/docs/LAYERS.md` |
 
@@ -119,13 +119,14 @@ docs/
 
 Propósito:
 
-- agregar catálogos de categoría en un `index.json`;
-- validar nombres y schema;
+- mantener las rutas de categoría ordenadas, con `dev` primero;
+- apuntar cada ruta a un `index.json` de categoría;
+- validar orden de rutas, nombres y schema;
 - rechazar duplicados y colisiones con built-ins;
-- proporcionar la URL que usa el core.
+- proporcionar la URL de descubrimiento que usa el core.
 
-Este repo es necesario salvo que el core gane soporte multicatálogo o el
-proyecto elija un monorepo único.
+El core lee cada índice de categoría en orden de ruta. El catálogo de
+enrutamiento no duplica las entradas de capa.
 
 ### `xfetch-layers/.github`
 
@@ -208,7 +209,7 @@ Los READMEs por repo son necesarios, pero insuficientes:
 2. Los cambios de comportamiento del core aterrizan en `xfetch-cli/xfetch`.
 3. La documentación de capas se actualiza en `xfetch-layers/docs`.
 4. Los READMEs de categoría enlazan a la documentación actualizada.
-5. El catálogo paraguas y los catálogos de categoría se actualizan.
+5. El catálogo de enrutamiento y los catálogos de categoría se actualizan.
 
 La documentación es parte del contrato. Un release de capa que cambia
 comportamiento sin docs está incompleto.
@@ -221,10 +222,9 @@ comportamiento sin docs está incompleto.
 4. Crear `xfetch-layers/catalog`.
 5. Crear el primer repo de categoría, por ejemplo `xfetch-layers/dev`.
 6. Añadir el generador de catálogo y CI.
-7. Ajustar el core:
-   - catálogo de capas por defecto al catálogo paraguas;
-   - resolución del repo de la entrada en install individual;
-   - opcional: delegación genérica de schema y help/completions dinámicos.
+7. El core ya usa el catálogo de enrutamiento por defecto y resuelve los
+   installs individuales desde las entradas enrutadas. Trabajo opcional
+   restante: delegación genérica de schema y help/completions dinámicos.
 8. Convertir `xfetch/docs/LAYERS.md` en un puntero corto.
 
 ## Resumen de decisión

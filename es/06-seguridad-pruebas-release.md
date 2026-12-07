@@ -155,7 +155,7 @@ cargo check --no-default-features
    - artefactos wasm;
    - `SHA256SUMS`;
    - firmas opcionales.
-8. Actualiza el catálogo paraguas.
+8. Actualiza el catálogo de enrutamiento si hace falta una categoría o entrada nueva.
 
 ### Versionado
 
@@ -203,4 +203,4 @@ Cuando cambie el comportamiento, actualiza ambos.
 - [ ] firmas cuando aplique
 - [ ] changelog
 - [ ] documentación
-- [ ] actualización del catálogo paraguas
+- [ ] actualización del catálogo de enrutamiento

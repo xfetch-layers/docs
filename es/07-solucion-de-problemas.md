@@ -177,34 +177,41 @@ No concedas `["*"]` salvo necesidad real.
 
 ## `xfetch layer search` falla o no encuentra nada
 
-- El catálogo por defecto de capas reutiliza el catálogo de commands y filtra
-  `kind: "layer"`.
-- Si no hay entradas de capa, search no devuelve nada.
-- Si usas un repo de categoría, define:
+- La fuente por defecto es el catálogo central de enrutamiento
+  `xfetch-layers/catalog`.
+- `dev` es la primera ruta; cada ruta apunta a un `index.json` de categoría.
+- Si el índice de una categoría falta o no está disponible, esa ruta se omite
+  con un warning.
+- Si ninguna ruta tiene la capa, search no devuelve nada.
+- Usa un catálogo de enrutamiento local para probar:
 
 ```bash
-XFETCH_LAYER_INDEX=https://raw.githubusercontent.com/xfetch-layers/<category>/main/index.json
+XFETCH_LAYER_INDEX=./index.json xfetch layer search git
 ```
 
-- Comprueba que el catálogo es JSON válido con `schema_version: 1`.
+- Comprueba que el catálogo central es JSON válido con `schema_version: 1`.
+- Comprueba que cada ruta tiene `repo` e `index`.
 - Comprueba red y `--offline`.
 
 ## `xfetch layer install <name>` instala desde el repo equivocado
 
-Comportamiento actual:
+El core resuelve la capa mediante las rutas ordenadas y usa el `repo` de la
+entrada que coincide. `dev` va primero.
 
-- el install individual usa el repo por defecto o `--repo`;
-- no usa el campo `repo` de la entrada de catálogo;
-- `--all` y `update` sí usan el `repo` de la entrada.
+Comprobaciones:
 
-Workaround:
+- ¿El nombre de capa está duplicado entre índices de categoría? Los duplicados
+  son un error de catálogo.
+- ¿Sigue `dev` como primera ruta?
+- ¿El orden de rutas es el esperado?
+- ¿La entrada del índice de categoría tiene el `name`/`install` correcto?
+- ¿La entrada o la ruta apuntan al repositorio correcto?
+
+Override para una instalación:
 
 ```bash
 xfetch layer install <name> --repo https://github.com/xfetch-layers/<category>.git
 ```
-
-Arreglo a largo plazo: catálogo paraguas y soporte del `repo` de la entrada en
-installs individuales del core.
 
 ## `xfetch schema <name>` no conoce mi capa
 

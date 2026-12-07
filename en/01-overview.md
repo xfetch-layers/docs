@@ -44,7 +44,7 @@ Hooks are opt-in. Installing a layer does not by itself change the fetch.
 | Hook | A layer invocation during the fetch lifecycle |
 | Catalog | Remote `index.json` that advertises installable layers |
 | Category repository | A repo such as `xfetch-layers/dev` that groups layers by operation type |
-| Umbrella catalog | An aggregated catalog that points to entries in several category repositories |
+| Routing catalog | Ordered category routes; `dev` first, then each category index |
 
 ## The two execution surfaces
 
@@ -206,8 +206,7 @@ Implemented in the local `dev` branches:
 
 Known limitations:
 
-- one catalog source;
-- single-install does not consume the catalog entry `repo` field;
+- one routing catalog source;
 - no automatic help/completion/man integration;
 - `xfetch schema` is closed;
 - native layers are unsandboxed;

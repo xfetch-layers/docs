@@ -44,7 +44,7 @@ Los hooks son opt-in. Instalar una capa no cambia el fetch por sí solo.
 | Hook | Una invocación de la capa durante el ciclo del fetch |
 | Catálogo | `index.json` remoto que anuncia capas instalables |
 | Repo de categoría | Un repo como `xfetch-layers/dev` que agrupa capas por tipo |
-| Catálogo paraguas | Un catálogo agregado que apunta a entradas de varios repos |
+| Catálogo de enrutamiento | Rutas de categoría ordenadas; `dev` primero y luego cada índice |
 
 ## Las dos superficies de ejecución
 
@@ -207,8 +207,7 @@ Implementado en las ramas locales `dev`:
 
 Limitaciones conocidas:
 
-- una sola fuente de catálogo;
-- `install` individual no consume el campo `repo` de la entrada de catálogo;
+- una sola fuente de catálogo de enrutamiento;
 - sin integración automática en help/completions/man;
 - `xfetch schema` es cerrado;
 - las capas nativas no están sandboxeadas;

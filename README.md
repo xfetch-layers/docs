@@ -22,7 +22,7 @@ If the recommendation in this documentation is accepted:
 | Where does the wire contract live? | `github.com/xfetch-cli/api` (`xfetch-layer-api`, WIT, protocol docs) |
 | Where does core behavior documentation live? | `github.com/xfetch-cli/xfetch` (`docs/LAYERS.md` as a short entry point) |
 | Where do layers live? | Category repositories in `github.com/xfetch-layers`, for example `dev`, `cybersec`, `sysops` |
-| How are multiple category catalogs discovered? | `github.com/xfetch-layers/catalog`, an aggregated catalog repository |
+| How are multiple category catalogs discovered? | `github.com/xfetch-layers/catalog`, an ordered routing catalog repository |
 | Should there be a `xfetch-cli/layers` repository? | No, unless it becomes a pure pointer; the canonical layer docs belong to the layers org |
 | Should every layer be its own repository? | No by default; group layers by operation category in a Cargo workspace |
 | Should the org profile repo hold the docs? | No; use `xfetch-layers/.github` only for the profile, templates and community files |
@@ -38,10 +38,10 @@ If the recommendation in this documentation is accepted:
 - **The core still needs an entry point.** `xfetch/docs/LAYERS.md` should stay
   short and link to the canonical docs, so users who read core docs do not get
   lost.
-- **Category repositories need one catalog.** The current core resolves a
-  single layer catalog URL. Multiple category repositories therefore need an
-  aggregated catalog, or a core change that supports multiple catalogs. The
-  recommended structure is `xfetch-layers/catalog`.
+- **Category repositories need one routing point.** The core reads the ordered
+  routes from `xfetch-layers/catalog`, then each category `index.json` in
+  order, with `dev` first. The routing catalog is the connection point; each
+  category repository keeps ownership of its own entries.
 
 ## Current implementation status
 
@@ -58,12 +58,12 @@ The local implementation already supports:
 
 Known limitations that matter for the `xfetch-layers` organization:
 
-- The current default layer catalog reuses the `xfetch-cli/commands` catalog
-  and filters `kind: "layer"`.
-- The core currently reads one layer catalog source.
-- `xfetch layer install <name>` does not use the catalog entry `repo` field;
-  `--all` and `update` do. Multiple category repositories therefore need a core
-  adjustment or explicit `--repo` values.
+- The default layer catalog is the ordered
+  `xfetch-layers/catalog` routing catalog; `dev` is the first route.
+- The core reads one routing catalog source. Multiple routing catalogs are not
+  supported yet.
+- `xfetch layer install <name>` resolves the matching route entry and uses its
+  repository; `--repo` still bypasses routing.
 - `xfetch schema` is a closed built-in command; a layer exposes its schema as
   `xfetch <layer> schema` unless the core adds generic schema delegation.
 - Installed layer commands do not appear automatically in `xfetch --help`,

@@ -95,78 +95,39 @@ Campos opcionales:
 El core valida `schema_version == 1`. La familia layer filtra entradas por
 `kind: "layer"` cuando el catálogo se comparte con commands.
 
-## Comportamiento actual del core y sus límites
+## Comportamiento actual del core
 
-La implementación local usa una sola fuente de catálogo de capas:
+La implementación local lee un catálogo central de enrutamiento:
 
 - `XFETCH_LAYER_INDEX` si está definido;
-- si no, el catálogo de commands, filtrado por `kind: "layer"`.
+- si no,
+  `https://raw.githubusercontent.com/xfetch-layers/catalog/main/index.json`.
 
-`xfetch layer search` y `xfetch layer available` leen esa fuente.
-`xfetch layer install <name>` resuelve el repo por defecto o un `--repo`
-explícito.
-
-Limitación importante para una organización multirepo:
-
-- `install --all` y `update` usan el campo `repo` de la entrada de catálogo;
-- `install <name>` individual no. Usa el repo por defecto o el `--repo`
-  explícito.
-
-Esto significa que un catálogo con entradas de varios repos de categoría no
-instalará una entrada por nombre desde su propio repo salvo que el core se
-ajuste o el usuario pase `--repo`.
-
-Antes de lanzar un ecosistema público `xfetch-layers` con varios repos de
-categoría, elige una de estas rutas:
-
-### Opción A: catálogo paraguas + arreglo de install individual en el core (recomendada)
-
-Crear `github.com/xfetch-layers/catalog` con:
-
-- un `index.json` agregado con entradas de todos los repos de categoría;
-- un generador/CI que fusione los catálogos de categoría;
-- cada entrada con su `repo` y `path`.
-
-Después ajustar el core para que `layer install <name>` consulte el `repo` de
-la entrada del catálogo antes de caer al repo por defecto. Es un cambio pequeño
-y contenido, y da la mejor experiencia de usuario.
-
-### Opción B: un catálogo por categoría, el usuario elige
-
-El usuario define:
-
-```bash
-XFETCH_LAYER_INDEX=https://raw.githubusercontent.com/xfetch-layers/dev/main/index.json \
-  xfetch layer install inventory
-```
-
-Funciona hoy, pero es mala UX y no escala.
-
-### Opción C: un solo repo para todas las capas
-
-Un monorepo único como `xfetch-layers/layers` con directorios por categoría:
+El catálogo central contiene `routes` ordenadas. `dev` es la primera ruta. Para
+cada ruta el core descarga el `index.json` de la categoría y busca el nombre de
+la capa. Gana la primera coincidencia.
 
 ```text
-layers/
-├── dev/
-├── cybersec/
-├── sysops/
-└── index.json
+xfetch layer install <nombre>
+  -> catálogo central de enrutamiento
+  -> rutas en orden (dev primero)
+  -> índice de categoría
+  -> entrada coincidente
+  -> instalar desde el repo/path de la entrada
 ```
 
-Evita el problema multicatálogo, pero pierde propiedad y cadencia independiente
-por categoría. Contradice el plan de “repos por tipo de operación”.
+- `--repo` salta el enrutamiento para una instalación.
+- Rutas locales, ficheros y URLs saltan el enrutamiento.
+- `--all`, `search`, `available` y `update` agregan entradas de todas las
+  rutas en orden.
+- Si ninguna ruta coincide, el core cae a `XFETCH_LAYER_REPO`, actualmente
+  `https://github.com/xfetch-layers/dev.git`.
+- Una ruta cuyo índice no se pueda descargar se reporta y se omite, para que
+  una categoría no disponible no oculte el resto.
 
-### Opción D: extender el core a múltiples URLs de catálogo
-
-Soportar una lista:
-
-```text
-XFETCH_LAYER_INDEX=https://.../dev/index.json,https://.../cybersec/index.json
-```
-
-o un formato catálogo-de-catálogos. Es más trabajo que la Opción A y puede
-añadirse después.
+La limitación restante es que el core lee una sola fuente de catálogo de
+enrutamiento. Soportar varios catálogos o un catálogo-de-catálogos es trabajo
+futuro.
 
 ## Organización recomendada
 
@@ -174,7 +135,7 @@ añadirse después.
 github.com/xfetch-layers/
 ├── .github/          perfil de org, plantillas, ficheros de comunidad
 ├── docs/             documentación bilingüe canónica de capas
-├── catalog/          catálogo agregado y generador
+├── catalog/          catálogo de enrutamiento ordenado y validador
 ├── dev/              capas dev (workspace + index.json)
 ├── cybersec/         capas de seguridad (workspace + index.json)
 ├── sysops/           capas de operaciones (workspace + index.json)
@@ -265,27 +226,34 @@ El generador debería:
 - conservar `repo`, `ref`, `sdk_version` y `min_xfetch_version`;
 - fallar si un nombre de capa colisiona con un built-in o con otra categoría.
 
-## CI del catálogo paraguas
+## Validación del catálogo de enrutamiento
 
-En `xfetch-layers/catalog`:
+El repositorio central `xfetch-layers/catalog` contiene las rutas ordenadas, no
+una copia agregada de todas las entradas.
 
-1. Descargar cada `index.json` de categoría.
-2. Validar cada entrada (`kind`, campos obligatorios, nombres seguros).
-3. Rechazar nombres duplicados.
-4. Fusionar y ordenar.
-5. Escribir `index.json`.
-6. Fallar por drift con `--check`.
-7. Commit o publicar el resultado con el proceso de release normal.
-
-El core puede entonces apuntar `XFETCH_LAYER_INDEX` a:
-
-```text
-https://raw.githubusercontent.com/xfetch-layers/catalog/main/index.json
+```bash
+cd xfetch-layers/catalog
+python3 scripts/validate.py
+bash scripts/ci.sh
 ```
 
-Cuando exista el catálogo y el arreglo de install individual en el core, cambia
-el catálogo y repo por defecto de capas en el core a los valores de
-`xfetch-layers`.
+El validador exige:
+
+- `schema_version: 1`;
+- `dev` como primera ruta;
+- nombres de categoría únicos y prioridades ordenadas;
+- `repo` e `index` en cada ruta;
+- nombres de capa seguros, únicos y sin colisión con comandos built-in;
+- `kind: "layer"` en las entradas cuando existan.
+
+Cada repositorio de categoría mantiene su propio `index.json`. El catálogo
+central solo apunta a ellos. Añadir una capa al índice de categoría es
+suficiente; no hace falta una entrada central cuando el enrutamiento es
+dinámico.
+
+El core ya usa el catálogo central por defecto. El trabajo restante es
+operativo: crear los repos de categoría, publicar sus índices y añadir sus rutas
+a `xfetch-layers/catalog`.
 
 ## Confianza
 

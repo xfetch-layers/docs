@@ -94,78 +94,38 @@ Optional fields:
 The core validates `schema_version == 1`. The layer family filters entries by
 `kind: "layer"` when the catalog is shared with commands.
 
-## Current core behavior and its limits
+## Current core behavior
 
-The local implementation uses one layer catalog source:
+The local implementation reads one central routing catalog:
 
 - `XFETCH_LAYER_INDEX` if set;
-- otherwise the commands catalog, filtered by `kind: "layer"`.
+- otherwise
+  `https://raw.githubusercontent.com/xfetch-layers/catalog/main/index.json`.
 
-`xfetch layer search` and `xfetch layer available` read that source.
-`xfetch layer install <name>` resolves the default layer repository or an
-explicit `--repo`.
-
-Important limitation for a multi-repository organization:
-
-- `install --all` and `update` use the catalog entry `repo` field;
-- single `install <name>` does not. It uses the default repository or the
-  explicit `--repo`.
-
-This means a catalog with entries from several category repositories will not
-install a single entry by name from its own repository unless the core is
-adjusted or the user passes `--repo`.
-
-Before launching a public `xfetch-layers` ecosystem with multiple category
-repositories, choose one of these paths:
-
-### Option A: umbrella catalog plus core single-install fix (recommended)
-
-Create `github.com/xfetch-layers/catalog` with:
-
-- an aggregated `index.json` containing entries from every category repo;
-- a generator/CI job that merges category catalogs;
-- each entry carrying its `repo` and `path`.
-
-Then adjust the core so `layer install <name>` consults the catalog entry
-`repo` before falling back to the default repository. This is a small,
-contained core change and gives the best user experience.
-
-### Option B: one catalog per category, user selects
-
-Users set:
-
-```bash
-XFETCH_LAYER_INDEX=https://raw.githubusercontent.com/xfetch-layers/dev/main/index.json \
-  xfetch layer install inventory
-```
-
-This works today but is poor UX and does not scale.
-
-### Option C: one repository for all layers
-
-A single monorepo such as `xfetch-layers/layers` with category directories:
+The central catalog contains ordered `routes`. `dev` is the first route. For
+each route the core fetches the category `index.json` and searches for the
+layer name. The first match wins.
 
 ```text
-layers/
-├── dev/
-├── cybersec/
-├── sysops/
-└── index.json
+xfetch layer install <name>
+  -> central routing catalog
+  -> routes in order (dev first)
+  -> category index
+  -> matching entry
+  -> install from entry repo/path
 ```
 
-This avoids the multi-catalog problem but loses independent category ownership
-and release cadence. It contradicts the “repos by operation type” plan.
+- `--repo` bypasses routing for one install.
+- Local paths, files and URLs bypass routing.
+- `--all`, `search`, `available` and `update` aggregate entries from all
+  routes in order.
+- If no route matches, the core falls back to `XFETCH_LAYER_REPO`, currently
+  `https://github.com/xfetch-layers/dev.git`.
+- A route whose index cannot be fetched is reported and skipped so one
+  unavailable category does not hide the rest.
 
-### Option D: extend the core with multiple catalog URLs
-
-Support a catalog list:
-
-```text
-XFETCH_LAYER_INDEX=https://.../dev/index.json,https://.../cybersec/index.json
-```
-
-or a catalog-of-catalogs format. This is more work than Option A and can be
-added later.
+The remaining limitation is that the core reads one routing catalog source.
+Multiple routing catalogs or a catalog-of-catalogs format are future work.
 
 ## Recommended organization
 
@@ -173,7 +133,7 @@ added later.
 github.com/xfetch-layers/
 ├── .github/          org profile, issue templates, community files
 ├── docs/             canonical bilingual layer documentation
-├── catalog/          aggregated catalog and generator
+├── catalog/          ordered routing catalog and validator
 ├── dev/              dev layers (workspace + index.json)
 ├── cybersec/         security layers (workspace + index.json)
 ├── sysops/           operations layers (workspace + index.json)
@@ -263,27 +223,33 @@ The generator should:
 - preserve `repo`, `ref`, `sdk_version` and `min_xfetch_version`;
 - fail if a layer name collides with a built-in or another category.
 
-## Umbrella catalog CI
+## Routing catalog validation
 
-In `xfetch-layers/catalog`:
+The central `xfetch-layers/catalog` repository contains the ordered routes, not
+an aggregated copy of every layer entry.
 
-1. Fetch each category `index.json`.
-2. Validate every entry (`kind`, required fields, safe names).
-3. Reject duplicate names.
-4. Merge and sort.
-5. Write `index.json`.
-6. Fail on drift with `--check`.
-7. Commit or publish the result through the normal release process.
-
-The core can then point `XFETCH_LAYER_INDEX` at:
-
-```text
-https://raw.githubusercontent.com/xfetch-layers/catalog/main/index.json
+```bash
+cd xfetch-layers/catalog
+python3 scripts/validate.py
+bash scripts/ci.sh
 ```
 
-Once the catalog exists and the core single-install fix lands, set the default
-layer catalog and default layer repository in the core to the `xfetch-layers`
-values.
+The validator enforces:
+
+- `schema_version: 1`;
+- `dev` as the first route;
+- unique category names and ordered priorities;
+- `repo` and `index` on every route;
+- safe, unique layer names that do not collide with built-in commands;
+- `kind: "layer"` on entries when present.
+
+Category repositories keep their own `index.json`. The central catalog only
+points to them. Adding a layer to a category index is enough; no central entry
+is required when routing is dynamic.
+
+The core already defaults to the central routing catalog. The remaining work is
+operational: create the category repositories, publish their indexes and add
+their routes to `xfetch-layers/catalog`.
 
 ## Trust
 

@@ -152,7 +152,7 @@ cargo check --no-default-features
    - wasm artifacts;
    - `SHA256SUMS`;
    - optional signatures.
-8. Update the umbrella catalog.
+8. Update the routing catalog if a new category or entry is needed.
 
 ### Versioning
 
@@ -200,4 +200,4 @@ behavior changes, update both.
 - [ ] signatures when applicable
 - [ ] changelog
 - [ ] docs
-- [ ] umbrella catalog update
+- [ ] routing catalog update

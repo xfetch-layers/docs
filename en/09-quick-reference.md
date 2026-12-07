@@ -40,7 +40,7 @@ xfetch addon layer ...
 | Variable | Meaning |
 | --- | --- |
 | `XFETCH_LAYER_REPO` | Default layer repository |
-| `XFETCH_LAYER_INDEX` | Layer catalog URL or path |
+| `XFETCH_LAYER_INDEX` | Layer routing catalog URL or path |
 | `XFETCH_LAYER_DEV_DIR` | Development lookup directory |
 | `XFETCH_LAYER` | Layer name, inside the layer |
 | `XFETCH_LAYER_OPERATION` | Operation, inside the layer |

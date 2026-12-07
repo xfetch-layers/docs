@@ -40,7 +40,7 @@ xfetch addon layer ...
 | Variable | Significado |
 | --- | --- |
 | `XFETCH_LAYER_REPO` | Repositorio por defecto de capas |
-| `XFETCH_LAYER_INDEX` | URL o ruta del catálogo de capas |
+| `XFETCH_LAYER_INDEX` | URL o ruta del catálogo de enrutamiento de capas |
 | `XFETCH_LAYER_DEV_DIR` | Directorio de desarrollo |
 | `XFETCH_LAYER` | Nombre de capa, dentro de la capa |
 | `XFETCH_LAYER_OPERATION` | Operación, dentro de la capa |
