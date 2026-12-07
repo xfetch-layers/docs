@@ -3,7 +3,7 @@
 ## La pregunta
 
 Las capas vivirán en `github.com/xfetch-layers` como repositorios separados
-agrupados por tipo de operación, por ejemplo `dev`, `cybersec` y `sysops`.
+agrupados por tipo de operación, por ejemplo `dev`, `Security` y `sysops`.
 
 ¿Dónde debe vivir la documentación compartida?
 
@@ -12,7 +12,7 @@ Opciones:
 1. `github.com/xfetch-layers/docs` (repo nuevo).
 2. `github.com/xfetch-layers/handbook` (repo nuevo).
 3. `github.com/xfetch-cli/layers` (repo nuevo en la org del core).
-4. Solo dentro de cada repo de categoría.
+4. Solo dentro de cada repo de capa.
 5. Dentro de `xfetch-cli/xfetch/docs`.
 6. Dentro de `xfetch-cli/api/docs`.
 
@@ -27,7 +27,7 @@ Motivos:
 - La documentación trata del ecosistema de capas, no del binario del core.
 - Los maintainers de capas viven en la org `xfetch-layers` y pueden ser dueños
   de la documentación.
-- La documentación puede evolucionar con los repos de categoría sin seguir el
+- La documentación puede evolucionar con los repos de capa sin seguir el
   tren de release del core.
 - El perfil de la org puede enlazar a una URL estable:
   `https://github.com/xfetch-layers/docs`.
@@ -43,7 +43,7 @@ Motivos:
 | Protocolo de wire, WIT, crate SDK | maintainers core/API | `xfetch-cli/api` |
 | Dispatch del core, hooks, instalación | maintainers core | `xfetch-cli/xfetch` |
 | Documentación de usuario y autor de capas | maintainers de capas | `xfetch-layers/docs` |
-| Código y catálogos de categoría | maintainers de categoría | `xfetch-layers/dev`, `xfetch-layers/cybersec`, ... |
+| Código y catálogos de capa | maintainers de capa | `xfetch-layers/dev`, `xfetch-layers/Security`, ... |
 | Catálogo de enrutamiento | maintainers del catálogo | `xfetch-layers/catalog` |
 | Perfil de org y ficheros de comunidad | maintainers de org | `xfetch-layers/.github` |
 | Punto de entrada corto | maintainers core | `xfetch-cli/xfetch/docs/LAYERS.md` |
@@ -72,7 +72,7 @@ xfetch-layers/
 │   ├── scripts/generate_catalog.py
 │   └── .github/workflows/
 ├── dev/
-├── cybersec/
+├── Security/
 ├── sysops/
 └── ...
 ```
@@ -119,13 +119,13 @@ docs/
 
 Propósito:
 
-- mantener las rutas de categoría ordenadas, con `dev` primero;
-- apuntar cada ruta a un `index.json` de categoría;
+- mantener las rutas de capa ordenadas, con `dev` primero;
+- apuntar cada ruta a un `index.json` de repo de capa;
 - validar orden de rutas, nombres y schema;
 - rechazar duplicados y colisiones con built-ins;
 - proporcionar la URL de descubrimiento que usa el core.
 
-El core lee cada índice de categoría en orden de ruta. El catálogo de
+El core lee cada índice de repo de capa en orden de ruta. El catálogo de
 enrutamiento no duplica las entradas de capa.
 
 ### `xfetch-layers/.github`
@@ -140,25 +140,25 @@ Propósito:
 No pongas la documentación larga aquí. El repo `.github` es un punto de
 entrada, no un sitio de documentación.
 
-### Repos de categoría
+### Repos de capa
 
 Ejemplos:
 
 - `xfetch-layers/dev`;
-- `xfetch-layers/cybersec`;
+- `xfetch-layers/Security`;
 - `xfetch-layers/sysops`;
 - `xfetch-layers/cloud`;
 - `xfetch-layers/ai`.
 
-Cada uno es un workspace Cargo con:
+Cada repositorio contiene normalmente una capa instalable con varias features:
 
-- crates en `layers/<name>/`;
+- `xfetch-layer.json` en la raíz;
+- `src/main.rs` y módulos en `src/features/`;
 - sources wasm opcionales;
-- `index.json`;
-- generador de catálogo;
+- `index.json` con una entrada;
 - tests;
 - workflow de release;
-- README.
+- README y docs.
 
 ## Por qué no `xfetch-cli/layers`
 
@@ -208,8 +208,8 @@ Los READMEs por repo son necesarios, pero insuficientes:
 1. Los cambios de contrato del core aterrizan en `xfetch-cli/api`.
 2. Los cambios de comportamiento del core aterrizan en `xfetch-cli/xfetch`.
 3. La documentación de capas se actualiza en `xfetch-layers/docs`.
-4. Los READMEs de categoría enlazan a la documentación actualizada.
-5. El catálogo de enrutamiento y los catálogos de categoría se actualizan.
+4. Los READMEs de capa enlazan a la documentación actualizada.
+5. El catálogo de enrutamiento y los índices de capa se actualizan.
 
 La documentación es parte del contrato. Un release de capa que cambia
 comportamiento sin docs está incompleto.
@@ -220,7 +220,7 @@ comportamiento sin docs está incompleto.
 2. Mover esta copia de autor a él, conservando inglés y español.
 3. Crear `xfetch-layers/.github` con un perfil que enlace a los docs.
 4. Crear `xfetch-layers/catalog`.
-5. Crear el primer repo de categoría, por ejemplo `xfetch-layers/dev`.
+5. Crear el primer repo de capa, por ejemplo `xfetch-layers/dev`.
 6. Añadir el generador de catálogo y CI.
 7. El core ya usa el catálogo de enrutamiento por defecto y resuelve los
    installs individuales desde las entradas enrutadas. Trabajo opcional
@@ -235,10 +235,10 @@ comportamiento sin docs está incompleto.
 | Nombre del repo | `docs` |
 | Repo del contrato | `xfetch-cli/api` |
 | Docs de comportamiento del core | `xfetch-cli/xfetch` |
-| Código de capas | repos de categoría en `xfetch-layers` |
+| Código de capas | repos de capa en `xfetch-layers` |
 | Catálogo | `xfetch-layers/catalog` |
 | Perfil de org | `xfetch-layers/.github` |
-| Repo por capa | No, salvo que una capa deba separarse |
+| Repo por capa | Sí, una capa por repo con módulos de features |
 | `xfetch-cli/layers` | No, salvo como puntero |
 | Idiomas | Inglés y español |
 | Sitio generado | GitHub Pages desde `docs` |

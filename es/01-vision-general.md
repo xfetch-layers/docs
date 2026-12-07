@@ -43,8 +43,8 @@ Los hooks son opt-in. Instalar una capa no cambia el fetch por sí solo.
 | Operación | `command`, `describe`, `pre_fetch` o `post_render` |
 | Hook | Una invocación de la capa durante el ciclo del fetch |
 | Catálogo | `index.json` remoto que anuncia capas instalables |
-| Repo de categoría | Un repo como `xfetch-layers/dev` que agrupa capas por tipo |
-| Catálogo de enrutamiento | Rutas de categoría ordenadas; `dev` primero y luego cada índice |
+| Repo de capa | Un repo como `xfetch-layers/dev` que contiene un bundle de capa |
+| Catálogo de enrutamiento | Rutas de capa ordenadas; `dev` primero y luego cada índice de repo |
 
 ## Las dos superficies de ejecución
 
@@ -170,8 +170,8 @@ Construye una capa cuando la feature:
 - puede vivir fuera del binario y del ciclo de release del core;
 - se beneficia de versionado e instalación independientes;
 - puede necesitar modificar la salida del fetch de forma opt-in;
-- debe agruparse con otras features por categoría, por ejemplo `dev` o
-  `cybersec`.
+- debe agruparse en un repo de capa, por ejemplo `dev` o
+  `Security`.
 
 No construyas una capa cuando la feature:
 

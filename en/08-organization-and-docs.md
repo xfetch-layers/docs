@@ -3,7 +3,7 @@
 ## The question
 
 Layers will live in `github.com/xfetch-layers` as separate repositories grouped
-by operation type, for example `dev`, `cybersec` and `sysops`.
+by operation type, for example `dev`, `Security` and `sysops`.
 
 Where should the shared documentation live?
 
@@ -12,7 +12,7 @@ Options:
 1. `github.com/xfetch-layers/docs` (new repository).
 2. `github.com/xfetch-layers/handbook` (new repository).
 3. `github.com/xfetch-cli/layers` (new repository in the core org).
-4. Inside each category repository only.
+4. Inside each layer repository only.
 5. Inside `xfetch-cli/xfetch/docs`.
 6. Inside `xfetch-cli/api/docs`.
 
@@ -26,7 +26,7 @@ Why:
 
 - The documentation is about the layer ecosystem, not about the core binary.
 - Layer maintainers live in the `xfetch-layers` org and can own the docs.
-- The docs can evolve with category repositories without following the core
+- The docs can evolve with layer repositories without following the core
   release train.
 - The org profile can link to a stable URL:
   `https://github.com/xfetch-layers/docs`.
@@ -42,7 +42,7 @@ Why:
 | Wire protocol, WIT, SDK crate | core/API maintainers | `xfetch-cli/api` |
 | Core dispatch, hooks, install behavior | core maintainers | `xfetch-cli/xfetch` |
 | User and author layer documentation | layer maintainers | `xfetch-layers/docs` |
-| Category layer code and catalogs | category maintainers | `xfetch-layers/dev`, `xfetch-layers/cybersec`, ... |
+| Layer code and catalogs | layer maintainers | `xfetch-layers/dev`, `xfetch-layers/Security`, ... |
 | Routing catalog | catalog maintainers | `xfetch-layers/catalog` |
 | Org profile and community files | org maintainers | `xfetch-layers/.github` |
 | Short entry point | core maintainers | `xfetch-cli/xfetch/docs/LAYERS.md` |
@@ -70,7 +70,7 @@ xfetch-layers/
 │   ├── scripts/generate_catalog.py
 │   └── .github/workflows/
 ├── dev/
-├── cybersec/
+├── Security/
 ├── sysops/
 └── ...
 ```
@@ -116,14 +116,14 @@ docs/
 
 Purpose:
 
-- hold the ordered category routes, with `dev` first;
-- point each route to a category `index.json`;
+- hold the ordered layer routes, with `dev` first;
+- point each route to a layer repository `index.json`;
 - validate route order, names and schema;
 - reject duplicates and built-in collisions;
 - provide the discovery URL used by the core.
 
-The core reads each category index in route order. The routing catalog does not
-duplicate layer entries.
+The core reads each layer repository index in route order. The routing catalog
+does not duplicate layer entries.
 
 ### `xfetch-layers/.github`
 
@@ -137,25 +137,25 @@ Purpose:
 Do not put the long-form docs here. The `.github` repository is an entry point,
 not a documentation site.
 
-### Category repositories
+### Layer repositories
 
 Examples:
 
 - `xfetch-layers/dev`;
-- `xfetch-layers/cybersec`;
+- `xfetch-layers/Security`;
 - `xfetch-layers/sysops`;
 - `xfetch-layers/cloud`;
 - `xfetch-layers/ai`.
 
-Each is a Cargo workspace with:
+Each repository normally ships one installable layer with several features:
 
-- `layers/<name>/` crates;
+- `xfetch-layer.json` at the root;
+- `src/main.rs` and `src/features/` modules;
 - optional wasm sources;
-- `index.json`;
-- catalog generator;
+- `index.json` with one entry;
 - tests;
 - release workflow;
-- README.
+- README and docs.
 
 ## Why not `xfetch-cli/layers`
 
@@ -168,16 +168,18 @@ It would also create ambiguity with `xfetch-cli/api` and
 `xfetch-cli/xfetch`. Use it only as a temporary pointer to
 `xfetch-layers/docs`, never as the canonical home.
 
-## Why not per-layer repositories
+## Why one layer per repository
 
 A repository per layer:
 
-- multiplies CI and release overhead;
-- makes routing maintenance harder;
-- fragments contribution and security policy;
-- makes shared code and tests harder.
+- gives each layer clear ownership and release cadence;
+- maps one route to one manifest and one catalog entry;
+- keeps CI and release scoped to the layer;
+- lets features share code and tests inside the layer;
+- avoids a monorepo where one broken layer blocks unrelated layers.
 
-Group by operation type instead. If one layer grows large, it can split later.
+Features belong inside the layer. If a group of features stops sharing purpose,
+versioning or trust boundary, it can become a separate layer repository.
 
 ## Why not only per-repo READMEs
 
@@ -205,8 +207,8 @@ Per-repo READMEs are required, but insufficient:
 1. Core contract changes land in `xfetch-cli/api`.
 2. Core behavior changes land in `xfetch-cli/xfetch`.
 3. The layer docs update in `xfetch-layers/docs`.
-4. Category READMEs link to the updated docs.
-5. The routing catalog and category catalogs update.
+4. Layer READMEs link to the updated docs.
+5. The routing catalog and layer indexes update.
 
 Documentation is part of the contract. A layer release that changes user-facing
 behavior without docs is incomplete.
@@ -217,7 +219,7 @@ behavior without docs is incomplete.
 2. Move this authoring copy into it, preserving English and Spanish.
 3. Create `xfetch-layers/.github` with a profile that links to the docs.
 4. Create `xfetch-layers/catalog`.
-5. Create the first category repository, for example `xfetch-layers/dev`.
+5. Create the first layer repository, for example `xfetch-layers/dev`.
 6. Add the catalog generator and CI.
 7. The core already defaults to the routing catalog and resolves single
    installs from routed entries. Optional remaining work: generic schema
@@ -232,10 +234,10 @@ behavior without docs is incomplete.
 | Repo name | `docs` |
 | Contract repo | `xfetch-cli/api` |
 | Core behavior docs | `xfetch-cli/xfetch` |
-| Layer code | category repos in `xfetch-layers` |
+| Layer code | layer repos in `xfetch-layers` |
 | Catalog | `xfetch-layers/catalog` |
 | Org profile | `xfetch-layers/.github` |
-| Per-layer repo | No, unless a layer must split |
+| Per-layer repo | Yes, one layer per repository with feature modules |
 | `xfetch-cli/layers` | No, unless it is a pointer |
 | Languages | English and Spanish |
 | Generated site | GitHub Pages from `docs` |

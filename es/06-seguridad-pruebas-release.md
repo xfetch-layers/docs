@@ -125,7 +125,7 @@ fixtures de shell con `#[cfg(unix)]`.
 - Comprueba que no hay nombres duplicados.
 - Comprueba que ningún nombre colisiona con un comando built-in.
 - Comprueba que `min_xfetch_version` y `sdk_version` están presentes.
-- Prueba que entradas de varias categorías se fusionan y ordenan de forma
+- Prueba que entradas de varios repos de capa se fusionan y ordenan de forma
   determinista.
 
 ### Tests de integración con el core
@@ -142,27 +142,27 @@ cargo check --no-default-features
 
 ## Release
 
-### Release del repo de categoría
+### Release del repo de capa
 
 1. Sube versiones en `Cargo.toml` y manifests.
 2. Actualiza `CHANGELOG.md`.
 3. Regenera `index.json`.
 4. Ejecuta el gate local.
 5. Compila artefactos wasm.
-6. Etiqueta el release de categoría.
+6. Etiqueta el release de capa.
 7. Publica assets:
    - archivos nativos por target, si se distribuyen binarios;
    - artefactos wasm;
    - `SHA256SUMS`;
    - firmas opcionales.
-8. Actualiza el catálogo de enrutamiento si hace falta una categoría o entrada nueva.
+8. Actualiza el catálogo de enrutamiento si hace falta una capa o entrada nueva.
 
 ### Versionado
 
 - El semver de capa es independiente del core.
 - `min_xfetch_version` es la versión mínima compatible del core.
 - `sdk_version` es la versión de `xfetch-layer-api` usada.
-- `catalog_version` sigue el tren de release de la categoría.
+- `catalog_version` sigue el tren de release del repo de capa.
 - No cambies el protocolo ni la versión WIT sin un release deliberado del
   contrato en `xfetch-cli/api`.
 

@@ -43,8 +43,8 @@ Hooks are opt-in. Installing a layer does not by itself change the fetch.
 | Operation | `command`, `describe`, `pre_fetch` or `post_render` |
 | Hook | A layer invocation during the fetch lifecycle |
 | Catalog | Remote `index.json` that advertises installable layers |
-| Category repository | A repo such as `xfetch-layers/dev` that groups layers by operation type |
-| Routing catalog | Ordered category routes; `dev` first, then each category index |
+| Layer repository | A repo such as `xfetch-layers/dev` that ships one layer bundle |
+| Routing catalog | Ordered layer routes; `dev` first, then each layer repository index |
 
 ## The two execution surfaces
 
@@ -169,8 +169,8 @@ Build a layer when the feature:
 - can live outside the core binary and release cycle;
 - benefits from independent versioning and installation;
 - may need to modify the fetch output in a way that is opt-in;
-- should be grouped with other features by category, such as `dev` or
-  `cybersec`.
+- should be grouped in a layer repository, such as `dev` or
+  `Security`.
 
 Do not build a layer when the feature:
 

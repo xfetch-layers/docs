@@ -21,10 +21,10 @@ If the recommendation in this documentation is accepted:
 | What should that repository be called? | `docs` |
 | Where does the wire contract live? | `github.com/xfetch-cli/api` (`xfetch-layer-api`, WIT, protocol docs) |
 | Where does core behavior documentation live? | `github.com/xfetch-cli/xfetch` (`docs/LAYERS.md` as a short entry point) |
-| Where do layers live? | Category repositories in `github.com/xfetch-layers`, for example `dev`, `cybersec`, `sysops` |
-| How are multiple category catalogs discovered? | `github.com/xfetch-layers/catalog`, an ordered routing catalog repository |
+| Where do layers live? | Layer repositories in `github.com/xfetch-layers`, for example `dev`, `Security`, `sysops` |
+| How are multiple layer repositories discovered? | `github.com/xfetch-layers/catalog`, an ordered routing catalog repository |
 | Should there be a `xfetch-cli/layers` repository? | No, unless it becomes a pure pointer; the canonical layer docs belong to the layers org |
-| Should every layer be its own repository? | No by default; group layers by operation category in a Cargo workspace |
+| Should every layer be its own repository? | Yes; one layer per repository, with features as modules inside the layer |
 | Should the org profile repo hold the docs? | No; use `xfetch-layers/.github` only for the profile, templates and community files |
 
 ## Why this split
@@ -38,10 +38,10 @@ If the recommendation in this documentation is accepted:
 - **The core still needs an entry point.** `xfetch/docs/LAYERS.md` should stay
   short and link to the canonical docs, so users who read core docs do not get
   lost.
-- **Category repositories need one routing point.** The core reads the ordered
-  routes from `xfetch-layers/catalog`, then each category `index.json` in
-  order, with `dev` first. The routing catalog is the connection point; each
-  category repository keeps ownership of its own entries.
+- **Layer repositories need one routing point.** The core reads the ordered
+  routes from `xfetch-layers/catalog`, then each layer repository `index.json`
+  in order, with `dev` first. The routing catalog is the connection point;
+  each layer repository keeps ownership of its own manifest and features.
 
 ## Current implementation status
 

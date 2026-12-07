@@ -179,8 +179,8 @@ No concedas `["*"]` salvo necesidad real.
 
 - La fuente por defecto es el catálogo central de enrutamiento
   `xfetch-layers/catalog`.
-- `dev` es la primera ruta; cada ruta apunta a un `index.json` de categoría.
-- Si el índice de una categoría falta o no está disponible, esa ruta se omite
+- `dev` es la primera ruta; cada ruta apunta a un `index.json` de repo de capa.
+- Si el índice de un repo de capa falta o no está disponible, esa ruta se omite
   con un warning.
 - Si ninguna ruta tiene la capa, search no devuelve nada.
 - Usa un catálogo de enrutamiento local para probar:
@@ -200,17 +200,17 @@ entrada que coincide. `dev` va primero.
 
 Comprobaciones:
 
-- ¿El nombre de capa está duplicado entre índices de categoría? Los duplicados
+- ¿El nombre de capa está duplicado entre índices de capa? Los duplicados
   son un error de catálogo.
 - ¿Sigue `dev` como primera ruta?
 - ¿El orden de rutas es el esperado?
-- ¿La entrada del índice de categoría tiene el `name`/`install` correcto?
+- ¿La entrada del índice de capa tiene el `name`/`install` correcto?
 - ¿La entrada o la ruta apuntan al repositorio correcto?
 
 Override para una instalación:
 
 ```bash
-xfetch layer install <name> --repo https://github.com/xfetch-layers/<category>.git
+xfetch layer install <name> --repo https://github.com/xfetch-layers/<layer>.git
 ```
 
 ## `xfetch schema <name>` no conoce mi capa

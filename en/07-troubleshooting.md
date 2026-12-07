@@ -178,8 +178,8 @@ Do not grant `["*"]` unless necessary.
 ## `xfetch layer search` fails or finds nothing
 
 - The default source is the central `xfetch-layers/catalog` routing catalog.
-- `dev` is the first route; each route points to a category `index.json`.
-- If a category index is missing or unavailable, that route is skipped with a
+- `dev` is the first route; each route points to a layer repository `index.json`.
+- If a layer repository index is missing or unavailable, that route is skipped with a
   warning.
 - If no route has the layer, search returns nothing.
 - Use a local routing catalog for testing:
@@ -199,17 +199,17 @@ entry `repo`. `dev` is first.
 
 Checks:
 
-- Is the layer name duplicated across category indexes? Duplicates are a
+- Is the layer name duplicated across layer indexes? Duplicates are a
   catalog error.
 - Is `dev` still the first route?
 - Is the route order what you expect?
-- Does the category index entry have the correct `name`/`install`?
+- Does the layer index entry have the correct `name`/`install`?
 - Does the entry or route point to the intended repository?
 
 Override for one install:
 
 ```bash
-xfetch layer install <name> --repo https://github.com/xfetch-layers/<category>.git
+xfetch layer install <name> --repo https://github.com/xfetch-layers/<layer>.git
 ```
 
 ## `xfetch schema <name>` does not know my layer

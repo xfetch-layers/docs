@@ -9,7 +9,7 @@ orden si empiezas desde cero, o salta al documento que necesites.
 | [02 Arquitectura y contrato](02-arquitectura-y-contrato.md) | Necesitas el protocolo exacto, campos, operaciones y comportamiento del core |
 | [03 Crear una capa nativa](03-crear-una-capa-nativa.md) | Vas a escribir una capa ejecutable nativa |
 | [04 Crear una capa WebAssembly](04-crear-una-capa-wasm.md) | Vas a escribir una capa wasm core-module o component |
-| [05 Instalación, catálogos y multirepo](05-instalacion-catalogos-y-multirepo.md) | Necesitas instalación, schema de catálogo, categorías y organización |
+| [05 Instalación, catálogos y multirepo](05-instalacion-catalogos-y-multirepo.md) | Necesitas instalación, schema de catálogo, repos de capa y organización |
 | [06 Seguridad, pruebas y release](06-seguridad-pruebas-release.md) | Estás preparando una capa para otros usuarios |
 | [07 Solución de problemas](07-solucion-de-problemas.md) | Algo no se ejecuta, no se instala o no aparece |
 | [08 Organización y documentación](08-organizacion-y-documentacion.md) | Estás decidiendo dónde viven los repos y la documentación |

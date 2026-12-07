@@ -123,7 +123,7 @@ fixtures with `#[cfg(unix)]`.
 - Assert no duplicate names.
 - Assert no name collides with a built-in command.
 - Assert `min_xfetch_version` and `sdk_version` are present.
-- Test that entries from multiple categories merge and sort deterministically.
+- Test that entries from multiple layer repositories merge and sort deterministically.
 
 ### Core integration tests
 
@@ -146,20 +146,20 @@ cargo check --no-default-features
 3. Regenerate `index.json`.
 4. Run the local gate.
 5. Build wasm artifacts.
-6. Tag the category release.
+6. Tag the layer release.
 7. Publish release assets:
    - native archives per target, when distributed as binaries;
    - wasm artifacts;
    - `SHA256SUMS`;
    - optional signatures.
-8. Update the routing catalog if a new category or entry is needed.
+8. Update the routing catalog if a new layer or entry is needed.
 
 ### Versioning
 
 - Layer semver is independent from the core.
 - `min_xfetch_version` is the minimum compatible core.
 - `sdk_version` is the `xfetch-layer-api` version used.
-- `catalog_version` tracks the category release train.
+- `catalog_version` tracks the layer repository release train.
 - Do not change the protocol or WIT version without a deliberate contract
   release in `xfetch-cli/api`.
 

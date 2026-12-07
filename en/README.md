@@ -9,7 +9,7 @@ are new, or jump to the task you need.
 | [02 Architecture and contract](02-architecture-and-contract.md) | You need the exact protocol, fields, operations and core behavior |
 | [03 Creating a native layer](03-creating-a-native-layer.md) | You are writing a native executable layer |
 | [04 Creating a WebAssembly layer](04-creating-a-wasm-layer.md) | You are writing a core-module or component layer |
-| [05 Install, catalogs and multi-repo](05-install-catalogs-and-multi-repo.md) | You need installation, catalog schema, categories and `xfetch-layers` layout |
+| [05 Install, catalogs and multi-repo](05-install-catalogs-and-multi-repo.md) | You need installation, catalog schema, layer repositories and `xfetch-layers` layout |
 | [06 Security, testing and release](06-security-testing-release.md) | You are preparing a layer for other users |
 | [07 Troubleshooting](07-troubleshooting.md) | Something does not run, install or show up |
 | [08 Organization and documentation](08-organization-and-docs.md) | You are deciding where documentation and repositories live |
