@@ -107,7 +107,7 @@ The central catalog contains ordered `routes`:
 | Route | Priority | Repository |
 | --- | --- | --- |
 | `dev` | 0 | `https://github.com/xfetch-layers/dev.git` |
-| `security` | 10 | `https://github.com/xfetch-layers/Security.git` |
+| `security` | 10 | `https://github.com/xfetch-layers/security.git` |
 
 `dev` is the first route. For each route the core fetches the layer
 repository `index.json` and searches for the layer name. The first match wins.
