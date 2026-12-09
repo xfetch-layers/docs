@@ -43,7 +43,7 @@ Motivos:
 | Protocolo de wire, WIT, crate SDK | maintainers core/API | `xfetch-cli/api` |
 | Dispatch del core, hooks, instalación | maintainers core | `xfetch-cli/xfetch` |
 | Documentación de usuario y autor de capas | maintainers de capas | `xfetch-layers/docs` |
-| Código y catálogos de capa | maintainers de capa | `xfetch-layers/dev`, `xfetch-layers/Security`, ... |
+| Código y catálogos de capa | maintainers de capa | `xfetch-layers/dev`, `xfetch-layers/security`, ... |
 | Catálogo de enrutamiento | maintainers del catálogo | `xfetch-layers/catalog` |
 | Perfil de org y ficheros de comunidad | maintainers de org | `xfetch-layers/.github` |
 | Punto de entrada corto | maintainers core | `xfetch-cli/xfetch/docs/LAYERS.md` |
@@ -145,7 +145,7 @@ entrada, no un sitio de documentación.
 Ejemplos:
 
 - `xfetch-layers/dev`;
-- `xfetch-layers/Security`;
+- `xfetch-layers/security`;
 - `xfetch-layers/sysops`;
 - `xfetch-layers/cloud`;
 - `xfetch-layers/ai`.
