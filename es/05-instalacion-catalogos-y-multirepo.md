@@ -109,6 +109,7 @@ El catálogo central contiene `routes` ordenadas:
 | --- | --- | --- |
 | `dev` | 0 | `https://github.com/xfetch-layers/dev.git` |
 | `security` | 10 | `https://github.com/xfetch-layers/security.git` |
+| `git` | 20 | `https://github.com/xfetch-layers/git.git` |
 
 `dev` es la primera ruta. Para cada ruta el core descarga el `index.json` del
 repo de capa y busca el nombre de la capa. Gana la primera coincidencia.
@@ -144,6 +145,7 @@ github.com/xfetch-layers/
 ├── catalog/          catálogo de enrutamiento ordenado y validador
 ├── dev/              repo de capa: bundle `dev` + index.json
 ├── Security/         repo de capa: bundle de seguridad + index.json
+├── git/              repo de capa: bundle git + index.json
 ├── sysops/           futuro repo de capa
 └── ...
 ```

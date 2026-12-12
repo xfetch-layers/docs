@@ -108,6 +108,7 @@ The central catalog contains ordered `routes`:
 | --- | --- | --- |
 | `dev` | 0 | `https://github.com/xfetch-layers/dev.git` |
 | `security` | 10 | `https://github.com/xfetch-layers/security.git` |
+| `git` | 20 | `https://github.com/xfetch-layers/git.git` |
 
 `dev` is the first route. For each route the core fetches the layer
 repository `index.json` and searches for the layer name. The first match wins.
@@ -142,6 +143,7 @@ github.com/xfetch-layers/
 ├── catalog/          ordered routing catalog and validator
 ├── dev/              layer repository: the `dev` bundle + index.json
 ├── Security/         layer repository: the security bundle + index.json
+├── git/              layer repository: the git bundle + index.json
 ├── sysops/           future layer repository
 └── ...
 ```
